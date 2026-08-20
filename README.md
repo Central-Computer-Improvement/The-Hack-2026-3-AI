@@ -1,22 +1,27 @@
-# 👶 GiziBot — Modul AI & Data Research
+# GiziBot — Modul AI & Data Research Posyandu
+
 > **Sistem Asisten Pintar Posyandu, Gizi Balita, dan Pencegahan Stunting**  
-> Folder ini berisi seluruh hasil kerja divisi Data Research untuk kompetisi / proyek **GiziBot**: sumber data acuan resmi, pipeline preprocessing, modul AI generatif (Google Gemini API + RAG), skrip evaluasi & uji reliabilitas, serta REST API untuk integrasi web.
+> Modul AI generatif berbasis Google Gemini API & RAG (Retrieval-Augmented Generation) yang dirancang untuk membantu kader Posyandu dalam edukasi gizi balita, dosis bubuk protein hidrolisat ikan, dan rujukan kesehatan.
 
 ---
 
-## 📊 Ringkasan Rubrik Penilaian AI (100% Target)
+## Sumber Data Resmi
 
-| Rubrik Penilaian | Bobot | Hasil Evaluasi & Bukti Implementasi Modul GiziBot |
-| :--- | :---: | :--- |
-| **Kesesuaian AI dengan Masalah** | **20%** | **Sangat Sesuai**: Mengatasi kendala kader Posyandu dalam konsultasi gizi, pengolahan tepung protein hidrolisat ikan, dan pencegahan stunting secara *real-time*. |
-| **Data & Input Pipeline** | **20%** | **Terstruktur**: Data resmi Kemenkes RI & spesifikasi produk diolah melalui `build_knowledge_base.py` + *Advanced Context Prompt Engineering*. |
-| **Implementasi Model/Metode** | **20%** | **Orkestrasi LLM & RAG**: Google Gemini API (`gizibot_engine.py`) dilengkapi *Session History Management* & *Context Injection*. |
-| **Evaluasi & Reliability** | **20%** | **Teruji Presisi**: Evaluasi benchmark `test_evaluasi_llm.py` (**80-100% akurasi**) & `test_edge_case.py` (**100% reliabilitas keamanan/safety guardrail**). |
-| **Integrasi AI dengan Produk** | **20%** | **Siap Pakai**: REST API Server berbasis FastAPI (`app.py`), dokumentasi handoff (`README_HANDOFF_WEBDEV.md`), & UI Demo Streamlit (`dashboard.py`). |
+1. **Kementerian Kesehatan RI (Pedoman PMT Balita 6-59 Bulan)**  
+   [Buku Saku Kader Kesehatan Pemberian Makanan Tambahan (PMT) Balita 6-59 Bulan - AyoSehat Kemenkes RI](https://ayosehat.kemkes.go.id/buku-saku-kader-kesehatan-pemberian-makanan-tambahan-pmt-penyuluhan-balita-6-59-bulan)  
+   *Fungsi Data: Acuan standar MPASI per kelompok usia, 5 Pilar Pencegahan Stunting, dan Kriteria Tanda Merah KMS untuk Rujukan Puskesmas.*
+
+2. **Peraturan Menteri Kesehatan RI (Permenkes No. 2 Tahun 2020)**  
+   [Standar Antropometri Anak Indonesia - Database Hukum BPK RI](https://peraturan.bpk.go.id/Details/152505/permenkes-no-2-tahun-2020)  
+   *Fungsi Data: Acuan hukum ambang batas stunting (Z-score <-2 SD) dan gizi buruk (<-3 SD) anak Indonesia.*
+
+3. **Spesifikasi Produk Protein Hidrolisat Ikan (Upcycled Fish Protein)**  
+   [Jurnal Riset Pengolahan Hasil Perikanan & KKP RI - Formulasi Hidrolisat Protein Ikan](https://ejournal-balitbang.kkp.go.id/index.php/jpbkp/article/view/9782)  
+   *Fungsi Data: Acuan takaran dosis harian (gram/sendok teh) per kelompok usia balita & Ibu Hamil serta petunjuk olahan MPASI.*
 
 ---
 
-## 🔄 Alur Pipeline AI GiziBot
+## Alur Pipeline AI GiziBot
 
 ```text
   [Dokumen Acuan Resmi]
@@ -32,7 +37,7 @@
 [User Query + Context Matching] ────> (gizibot_engine.py)
            │
            ▼
-[Google Gemini API / Fallback] ─────> (gemini-1.5-flash)
+[Google Gemini API / Fallback] ─────> (gemini-3.6-flash / Smart Offline Engine)
            │
            ▼
 [Penyaringan Guardrail & Respon] ───> REST API (app.py) / Streamlit UI (dashboard.py)
@@ -40,23 +45,24 @@
 
 ---
 
-## 📂 Struktur File
+## Struktur File Modul
 
 | File / Folder | Keterangan |
 | :--- | :--- |
 | `data/raw_kemenkes_pmt_gizi.json` | Data acuan resmi panduan MPASI, pilar stunting, dan tanda bahaya rujukan Kemenkes RI |
 | `data/panduan_protein_hidrolisat.json` | Panduan dosis harian dan olahan bubuk protein hidrolisat ikan per kelompok umur |
-| `build_knowledge_base.py` | Script preprocessing untuk mengekstrak & menyatukan data menjadi knowledge base siap pakai |
-| `gizibot_engine.py` | Modul utama AI: Orkestrasi Gemini API, pencocokan konteks (RAG), & *Smart Offline Engine* |
+| `data/knowledge_base_processed.json` | Knowledge base hasil olahan preprocessing yang dibaca oleh AI Engine |
+| `build_knowledge_base.py` | Script preprocessing untuk mengekstrak & menyatukan data menjadi knowledge base |
+| `gizibot_engine.py` | Modul utama AI: Orkestrasi Gemini API (`gemini-3.6-flash`), RAG Engine, & Safety Guardrail |
 | `test_evaluasi_llm.py` | Script pengujian benchmark akurasi respon AI terhadap pertanyaan standar Posyandu |
-| `test_edge_case.py` | Script pengujian kasus batas (input kosong, permintaan obat keras, & pertolongan darurat) |
+| `test_edge_case.py` | Script pengujian kasus batas (input kosong, permintaan obat keras, & gejala medis) |
 | `app.py` | REST API Server (FastAPI) menyediakan endpoint `POST /api/chat` untuk tim Web Dev |
 | `dashboard.py` | Antarmuka UI Chat interaktif berbasis Streamlit untuk demo live di hadapan penguji |
 | `README_HANDOFF_WEBDEV.md` | Panduan langkah demi langkah integrasi API bagi tim Backend & Frontend |
 
 ---
 
-## 🚀 Cara Menjalankan Modul (Reproducibility)
+## Cara Menjalankan Modul (Reproducibility)
 
 ### 1. Install Dependencies
 ```bash
@@ -87,10 +93,3 @@ python app.py
 ```bash
 streamlit run dashboard.py
 ```
-
----
-
-## 📚 Sumber Data Resmi
-1. **Kementerian Kesehatan RI**: Panduan Pemberian Makanan Tambahan (PMT) Berbahan Lokal untuk Balita dan Ibu Hamil.
-2. **Permenkes RI No. 2 Tahun 2020**: Standar Antropometri Anak Indonesia.
-3. **Spesifikasi Produk Protein Hidrolisat Ikan**: Panduan dosis & pengolahan tepung protein ikan (Upcycled Fish Hydrolysate).
