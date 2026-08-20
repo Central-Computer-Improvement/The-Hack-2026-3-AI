@@ -1,0 +1,42 @@
+{
+  "nama_produk": "Bubuk Protein Hidrolisat Ikan (Fish Protein Hydrolysate - FPH)",
+  "deskripsi": "Inovasi gizi berbasis hasil olahan ikan (upcycled protein) kaya akan asam amino esensial, peptida aktif, dan Asam Lemak Omega-3 (DHA/EPA) yang sangat mudah diserap oleh pencernaan balita untuk percepatan tumbuh kembang dan pencegahan stunting.",
+  "keunggulan_gizi": [
+    "Daya cerna tinggi (>90%) karena rantai protein telah terhidrolisis menjadi asam amino pendek.",
+    "Kaya akan Asam Amino Esensial (Lysine, Methionine) untuk sintesis hormon pertumbuhan tinggi badan.",
+    "Mengandung Asam Lemak Omega-3 (DHA/EPA) untuk optimalisasi kecerdasan otak anak.",
+    "Bebas bahan pengawet sintesis dan pewarna buatan."
+  ],
+  "dosis_dan_takaran_harian": [
+    {
+      "kelompok_usia": "6-11 Bulan",
+      "takaran_harian": "1 sendok teh (sekitar 3-5 gram)",
+      "cara_penyajian": "Dicampurkan langsung ke dalam bubuk MPASI lumat, sup hangat, atau bubur beras saat hangat (bukan saat mendidih).",
+      "frekuensi": "1 kali sehari"
+    },
+    {
+      "kelompok_usia": "12-23 Bulan",
+      "takaran_harian": "1,5 - 2 sendok teh (sekitar 5-8 gram)",
+      "cara_penyajian": "Dicampurkan ke dalam kuah sup, bubur, perkedel, telur dadar, atau olahan makanan harian anak.",
+      "frekuensi": "1-2 kali sehari"
+    },
+    {
+      "kelompok_usia": "24-59 Bulan",
+      "takaran_harian": "2-3 sendok teh (sekitar 10 gram)",
+      "cara_penyajian": "Dicampurkan pada lauk-pauk keluarga, saus, atau minuman bernutrisi.",
+      "frekuensi": "2 kali sehari"
+    },
+    {
+      "kelompok_usia": "Ibu Hamil / Menyusui",
+      "takaran_harian": "1 sendok makan (sekitar 12-15 gram)",
+      "cara_penyajian": "Dilarutkan dalam kuah sayur, jus, atau makanan harian sebagai suplemen gizi pencegah stunting sejak kehamilan.",
+      "frekuensi": "1-2 kali sehari"
+    }
+  ],
+  "petunjuk_penyimpanan": [
+    "Simpan di tempat yang sejuk dan kering, terhindar dari sinar matahari langsung.",
+    "Pastikan wadah atau kemasan tertutup rapat setelah digunakan untuk mencegah kelembapan.",
+    "Gunakan sendok bersih dan kering saat mengambil bubuk protein."
+  ],
+  "peringatan_alergi": "Mengandung ekstrak protein ikan alami. Tidak disarankan untuk balita yang memiliki riwayat alergi berat terhadap makanan laut (seafood)."
+}

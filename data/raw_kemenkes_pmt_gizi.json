@@ -1,0 +1,53 @@
+{
+  "sumber": "Kementerian Kesehatan RI (Buku Saku Kader PMT Balita 6-59 Bulan & Buku KIA Kemenkes RI)",
+  "versi": "2024 (Buku Saku Kader Kemenkes RI)",
+  "topik": [
+    {
+      "kategori": "Pencegahan Stunting",
+      "deskripsi": "Stunting adalah gangguan pertumbuhan dan perkembangan anak akibat kekurangan gizi kronis dan infeksi berulang, yang ditandai dengan panjang atau tinggi badannya berada di bawah standar Kemenkes/WHO (-2 SD).",
+      "pilar_pencegahan": [
+        "Pemberian ASI Eksklusif selama 6 bulan pertama.",
+        "Pemberian MPASI kaya protein hewani mulai usia 6 bulan.",
+        "Pemantauan tumbuh kembang bulanan di Posyandu.",
+        "Pemberian Imunisasi Lengkap dan Vitamin A.",
+        "Penerapan Perilaku Hidup Bersih dan Sehat (PHBS) serta sanitasi air bersih."
+      ]
+    },
+    {
+      "kategori": "Panduan MPASI Berdasarkan Usia",
+      "kelompok_usia": [
+        {
+          "usia": "6-8 Bulan",
+          "tekstur": "Saring lunak / bubur lumat kental (puree/mashed)",
+          "frekuensi": "2-3 kali makan utama + 1-2 kali selingan per hari",
+          "porsi": "2-3 sendok makan bertahap hingga 1/2 mangkuk ukuran 250ml",
+          "fokus_gizi": "Utamakan Protein Hewani (telur, ikan, ayam, daging) untuk mencegah stunting."
+        },
+        {
+          "usia": "9-11 Bulan",
+          "tekstur": "Cincang halus / cincang kasar / makanan lembik (finger food)",
+          "frekuensi": "3-4 kali makan utama + 1-2 kali selingan per hari",
+          "porsi": "1/2 hingga 3/4 mangkuk ukuran 250ml",
+          "fokus_gizi": "Pengenalan aneka variasi protein hewani dan sayur/buah secukupnya."
+        },
+        {
+          "usia": "12-23 Bulan",
+          "tekstur": "Makanan keluarga yang dihaluskan secukupnya atau dipotong kecil",
+          "frekuensi": "3-4 kali makan utama + 1-2 kali selingan per hari",
+          "porsi": "3/4 hingga 1 mangkuk penuh ukuran 250ml",
+          "fokus_gizi": "Makanan keluarga gizi seimbang kaya Asam Lemak Omega-3 & Protein."
+        }
+      ]
+    },
+    {
+      "kategori": "Tanda Bahaya & Kapan Harus Rujuk ke Puskesmas",
+      "gejala_rujukan": [
+        "Berat badan tidak naik selama 2 bulan berturut-turut (T-Tanda Merah KMS).",
+        "Tinggi badan/panjang badan berada di bawah garis -3 SD (Stunting Sangat Pendek).",
+        "Anak tampak sangat kurus (BBLR/Gizi Buruk dengan edema atau atrofi otot).",
+        "Anak lesu, tidak aktif, atau menolak makan total selama lebih dari 2 hari.",
+        "Anak mengalami diare/muntah berulang yang memicu dehidrasi."
+      ]
+    }
+  ]
+}
